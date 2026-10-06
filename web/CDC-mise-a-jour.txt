@@ -1,0 +1,946 @@
+CAHIER DES CHARGES FONCTIONNEL
+AlloMonProf
+Version actualisee du frontend web
+Date : 4 septembre 2026
+
+
+1. PRESENTATION DU PROJET
+
+AlloMonProf est une plateforme de mise en relation entre les parents ou eleves et des repetiteurs. Elle permet aux familles de trouver un accompagnement scolaire adapte a la matiere, au niveau, a la localisation, aux disponibilites et au budget.
+
+La plateforme cible en priorite le marche beninois et doit faciliter :
+- la recherche de repetiteurs qualifies ;
+- la creation de demandes de soutien scolaire ;
+- la mise en relation entre parents et repetiteurs ;
+- la planification et le suivi des seances ;
+- la validation de la presence ;
+- la gestion des souscriptions et paiements ;
+- le suivi administratif de la plateforme.
+
+Le projet est compose de trois produits complementaires :
+- un frontend web Next.js pour le site public et le back-office administrateur ;
+- une application mobile Expo/React Native pour les parcours parent et repetiteur ;
+- un backend Laravel fournissant l'API, l'authentification, la base de donnees, les paiements, les notifications et le temps reel.
+
+Le frontend web actuellement present dans ce repository constitue une maquette fonctionnelle avancee du produit. Les interfaces et les parcours sont largement structures, mais les donnees sont encore locales et simulees en attendant la connexion au backend Laravel.
+
+
+2. OBJECTIFS
+
+2.1 Objectifs utilisateurs
+
+Pour les parents :
+- trouver rapidement un repetiteur correspondant aux besoins de leur enfant ;
+- comparer les offres et les profils ;
+- envoyer et suivre des demandes ;
+- consulter les seances planifiees ;
+- valider la presence du repetiteur ;
+- consulter les souscriptions, paiements et factures ;
+- evaluer la qualite de l'accompagnement.
+
+Pour les repetiteurs :
+- presenter leurs competences et leurs qualifications ;
+- publier et gerer des offres de repetition ;
+- recevoir et traiter des demandes ;
+- suivre leurs missions et leurs revenus ;
+- declarer les seances effectuees ;
+- gerer leur profil, leurs formations et leurs experiences.
+
+Pour les administrateurs :
+- superviser les utilisateurs et les activites ;
+- valider les repetiteurs et moderer leurs offres ;
+- suivre les demandes, les seances et les paiements ;
+- gerer les contenus publics et legaux ;
+- traiter les signalements et les litiges.
+
+2.2 Objectifs techniques
+
+- fournir une interface web responsive et accessible sur desktop, tablette et mobile ;
+- partager une meme source de verite entre le web, le mobile et le backend ;
+- proteger les parcours selon le role de l'utilisateur ;
+- assurer la persistance des donnees ;
+- integrer les paiements Mobile Money via FedaPay ou un fournisseur equivalent ;
+- permettre les notifications et les mises a jour en temps reel ;
+- conserver une architecture evolutive et maintenable.
+
+
+3. ACTEURS ET DROITS
+
+3.1 Visiteur
+
+Le visiteur peut :
+- consulter la page d'accueil ;
+- consulter les offres publiques ;
+- rechercher et filtrer les offres ;
+- consulter les pages A propos, FAQ et Contact ;
+- consulter les informations tarifaires ;
+- se connecter ou s'inscrire.
+
+3.2 Parent
+
+Le parent peut :
+- creer un compte et se connecter ;
+- gerer son profil et les informations de son enfant ;
+- consulter et filtrer les offres ;
+- creer, modifier ou annuler une demande ;
+- consulter les demandes en attente et acceptees ;
+- consulter les souscriptions ;
+- effectuer et consulter ses paiements ;
+- consulter les seances planifiees ;
+- valider ou refuser une seance ;
+- consulter l'historique des seances ;
+- recevoir des notifications ;
+- evaluer un repetiteur.
+
+3.3 Repetiteur
+
+Le repetiteur peut :
+- creer un compte ;
+- completer ses informations personnelles et professionnelles ;
+- renseigner ses matieres et niveaux ;
+- ajouter ses formations, experiences et competences ;
+- creer et gerer ses offres ;
+- repondre aux demandes recues ;
+- consulter ses missions ;
+- declarer les seances realisees ;
+- consulter ses revenus et statistiques ;
+- recevoir des notifications ;
+- gerer son profil et ses disponibilites.
+
+3.4 Administrateur
+
+L'administrateur peut :
+- acceder au back-office ;
+- consulter les statistiques globales ;
+- gerer les parents et les repetiteurs ;
+- valider, suspendre ou supprimer des comptes ;
+- attribuer un badge de verification ;
+- moderer les offres ;
+- suivre les demandes et les seances ;
+- suivre les paiements et les revenus ;
+- gerer les FAQ, temoignages, pages legales, matieres et niveaux ;
+- traiter les reclamations et les litiges ;
+- administrer le chatbot et ses questions frequentes.
+
+
+4. PERIMETRE DU FRONTEND ACTUEL
+
+Technologies utilisees :
+- Next.js 16 ;
+- React 19 ;
+- TypeScript ;
+- Tailwind CSS ;
+- shadcn/ui ;
+- Lucide React ;
+- Recharts pour les graphiques ;
+- Framer Motion pour certaines animations.
+
+Le frontend contient actuellement les interfaces suivantes :
+- site public ;
+- espace parent ;
+- espace repetiteur ;
+- back-office administrateur ;
+- navigation responsive desktop et mobile ;
+- ecrans d'erreur et page introuvable.
+
+Etat technique actuel :
+- les donnees sont stockees dans des constantes locales ;
+- aucun appel fetch ou client API n'est actuellement implemente ;
+- le backend Laravel n'est pas encore connecte ;
+- les actions de formulaire et de gestion sont principalement des simulations d'interface ;
+- les routes ne disposent pas encore d'un controle d'acces complet par role ;
+- les paiements, notifications, factures et emails ne sont pas encore branches a des services reels.
+
+
+5. SITE PUBLIC
+
+5.1 Page d'accueil - /
+
+La page d'accueil comprend :
+- une barre de navigation avec acces aux pages principales ;
+- un hero presentant la plateforme ;
+- une recherche rapide par matiere, niveau et localisation ;
+- les appels a l'action Faire une demande et Devenir repetiteur ;
+- des animations d'apparition ;
+- des statistiques de presentation ;
+- une section Offres en vedette ;
+- une section expliquant le fonctionnement ;
+- une section des plans tarifaires ;
+- une section de confiance et de temoignages ;
+- une banniere promotionnelle ;
+- un appel a l'action final ;
+- un footer contenant les liens publics et legaux.
+
+Les offres de la page d'accueil sont actuellement issues de donnees locales de demonstration.
+
+5.2 Page Offres - /offers
+
+Cette page est le catalogue principal des offres de repetiteurs.
+
+Fonctionnalites prevues :
+- barre de recherche textuelle ;
+- affichage du nombre de resultats ;
+- filtres par matiere ;
+- filtres par niveau scolaire ;
+- filtres par localisation ;
+- filtres par disponibilites ;
+- filtre par tarif ;
+- tri par recommandation, popularite, nouveaute et tarif ;
+- affichage responsive sous forme de cartes ;
+- pagination ;
+- acces au profil ou a l'offre du repetiteur.
+
+Fonctionnalites visibles dans le frontend actuel :
+- recherche ;
+- filtres de catalogue ;
+- filtres par matiere ;
+- badges ;
+- cartes d'offres ;
+- pagination et affichage responsive.
+
+Les filtres et resultats utilisent encore les donnees locales du fichier lib/offers-data.ts.
+
+5.3 Page A propos - /about
+
+La page presente :
+- l'histoire et l'origine du projet ;
+- le probleme d'acces au soutien scolaire ;
+- la mission de la plateforme ;
+- les valeurs de confiance, qualite, accessibilite et transparence ;
+- les elements de confiance ;
+- un appel a rejoindre la plateforme.
+
+5.4 Page FAQ - /faq
+
+La page FAQ comprend :
+- des questions classees par categories ;
+- un systeme d'accordeon ;
+- une recherche dans les questions ;
+- des categories parents, repetiteurs, paiements, offres et suivi des seances ;
+- un appel a contacter la plateforme.
+
+5.5 Page Contact - /contact
+
+Le formulaire de contact comprend :
+- nom complet ;
+- adresse email ;
+- sujet ;
+- description ;
+- message.
+
+La persistance et l'envoi reel du formulaire restent a connecter au backend.
+
+5.6 Authentification publique
+
+Page de connexion : /login
+- email ;
+- mot de passe ;
+- option de memorisation ;
+- acces a l'inscription ;
+- liens prevus pour la recuperation du mot de passe et les connexions externes.
+
+Page d'inscription : /signup
+- choix du profil parent ou repetiteur ;
+- prenom et nom ;
+- email ;
+- telephone ;
+- mot de passe et confirmation ;
+- localisation ;
+- acceptation des CGU.
+
+Etat actuel : la connexion et l'inscription sont simulees. Un compte parent de demonstration est utilise dans le frontend et aucune creation de compte persistante n'est encore effectuee.
+
+
+6. ESPACE PARENT
+
+Routes :
+- /parent/dashboard
+- /parent/demandes
+- /parent/validation-presence
+- /parent/souscriptions
+- /parent/profil
+
+6.1 Tableau de bord parent
+
+Le tableau de bord affiche :
+- les demandes actives ;
+- les cours en cours ;
+- les seances terminees ;
+- les prochaines seances ;
+- les notifications ;
+- un resume du solde et des paiements ;
+- des acces rapides aux principales actions.
+
+6.2 Demandes
+
+Le parent peut consulter :
+- les demandes en attente ;
+- les demandes acceptees ;
+- toutes ses demandes ;
+- le statut de chaque demande ;
+- les informations de matiere, niveau et disponibilites ;
+- les actions Modifier et Annuler.
+
+6.3 Validation de presence
+
+L'ecran comprend :
+- la seance en attente de validation ;
+- la date et l'horaire ;
+- la duree ;
+- le repetiteur concerne ;
+- un champ de commentaire ;
+- les actions Confirmer et Refuser ;
+- l'historique des seances validees.
+
+La regle cible est la suivante : le parent valide la seance dans un delai defini par le backend. Une relance peut etre envoyee apres 24 heures et une expiration automatique peut intervenir apres 72 heures.
+
+6.4 Souscriptions et paiements
+
+L'ecran doit permettre de consulter :
+- les souscriptions actives ;
+- la matiere et le repetiteur ;
+- le nombre d'heures ;
+- le tarif mensuel ;
+- la date de renouvellement ;
+- l'historique des paiements ;
+- les factures ;
+- l'action de renouvellement.
+
+Dans le frontend actuel, les montants et historiques sont des donnees de demonstration. L'integration FedaPay, la generation de facture PDF et la confirmation automatique restent a implementer.
+
+6.5 Profil parent
+
+Le parent peut gerer :
+- ses informations personnelles ;
+- sa photo ;
+- son telephone et son email ;
+- les informations utiles concernant son enfant ;
+- son mot de passe.
+
+
+7. ESPACE REPETITEUR
+
+Routes :
+- /repetiteurs/dashboard
+- /repetiteurs/offres
+- /repetiteurs/formations
+- /repetiteurs/experiences
+- /repetiteurs/competences
+- /repetiteurs/missions
+- /repetiteurs/presence
+- /repetiteurs/profil
+
+7.1 Tableau de bord
+
+Le tableau de bord affiche :
+- le nombre d'offres actives ;
+- le nombre de seances ;
+- les demandes en attente ;
+- les revenus du mois et les revenus cumules ;
+- un graphique d'activite ;
+- les demandes recentes ;
+- les notifications ;
+- les actions a effectuer.
+
+7.2 Gestion des offres
+
+Le repetiteur peut :
+- consulter ses offres ;
+- filtrer les offres actives et inactives ;
+- creer une offre ;
+- modifier une offre ;
+- activer ou desactiver une offre ;
+- consulter le nombre de demandes recues.
+
+Une offre comprend :
+- matiere ;
+- niveau scolaire ;
+- tarif horaire ;
+- nombre d'heures disponibles par mois ;
+- disponibilites ;
+- localisation ;
+- description ;
+- statut Active ou Inactive.
+
+7.3 Formations
+
+Le repetiteur peut :
+- ajouter une formation ;
+- consulter la liste de ses formations ;
+- voir les details ;
+- modifier ou supprimer une formation ;
+- associer une piece jointe.
+
+7.4 Experiences
+
+Le repetiteur peut :
+- ajouter une experience ;
+- consulter ses experiences ;
+- voir les details ;
+- modifier ou supprimer une experience ;
+- associer une piece jointe.
+
+7.5 Competences
+
+Le repetiteur peut :
+- ajouter une competence ;
+- consulter la liste de ses competences ;
+- voir les details ;
+- modifier ou supprimer une competence.
+
+7.6 Missions
+
+La page Missions affiche :
+- les demandes acceptees ;
+- l'offre associee ;
+- l'eleve et son niveau ;
+- la matiere ;
+- l'adresse ;
+- les disponibilites du parent ;
+- le statut de la mission : En cours, Terminee ou Suspendue.
+
+7.7 Suivi de presence
+
+Apres chaque seance, le repetiteur doit pouvoir declarer :
+- la date ;
+- l'heure de debut ;
+- l'heure de fin ;
+- le contenu aborde, facultatif ;
+- tout commentaire utile.
+
+Les statuts possibles sont :
+- En attente de validation parent ;
+- En cours ;
+- Validee ;
+- Refusee ;
+- Expiree automatiquement.
+
+L'historique des seances doit etre consultable avec des filtres.
+
+7.8 Profil repetiteur
+
+Le profil comprend :
+- identite et photo ;
+- biographie ;
+- matieres enseignees ;
+- niveaux pris en charge ;
+- localisation ;
+- disponibilites ;
+- formations ;
+- experiences ;
+- competences ;
+- evaluations et commentaires ;
+- informations de contact ;
+- mot de passe.
+
+
+8. BACK-OFFICE ADMINISTRATEUR
+
+Routes :
+- /admin/dashboard
+- /admin/parents
+- /admin/repetiteurs
+- /admin/offres
+- /admin/demandes
+- /admin/seances
+- /admin/payments
+- /admin/app-content
+- /admin/profil
+
+8.1 Tableau de bord administrateur
+
+Le tableau de bord affiche :
+- nombre de parents ;
+- nombre de repetiteurs ;
+- nombre de demandes actives ;
+- nombre de seances du mois ;
+- revenus ;
+- graphique d'activite ;
+- dernieres inscriptions ;
+- actions requises ;
+- alertes et elements a controler ;
+- utilisateurs les plus actifs.
+
+8.2 Gestion des parents
+
+L'administrateur peut consulter :
+- la liste des parents ;
+- leur statut ;
+- leurs informations ;
+- leurs demandes ;
+- leur historique de souscription ;
+- les filtres et la recherche ;
+- la pagination ;
+- les actions de gestion du compte.
+
+8.3 Gestion des repetiteurs
+
+L'administrateur peut consulter :
+- les repetiteurs ;
+- leurs qualifications ;
+- leurs matieres et niveaux ;
+- leur localisation ;
+- leurs evaluations ;
+- leur statut de validation ;
+- les actions de validation, suspension ou suppression ;
+- l'attribution du badge Verifie.
+
+8.4 Gestion des offres
+
+L'administrateur peut :
+- rechercher et filtrer les offres ;
+- consulter leur statut ;
+- voir le repetiteur concerne ;
+- moderer une offre ;
+- suspendre ou supprimer une offre non conforme ;
+- consulter le nombre de demandes recues.
+
+8.5 Gestion des demandes
+
+L'administrateur peut :
+- consulter toutes les demandes ;
+- filtrer par matiere, niveau, ville, statut, repetiteur ou offre ;
+- consulter le detail d'une demande ;
+- modifier son statut ;
+- consulter l'historique associe.
+
+Statuts cibles : En attente, En cours, Terminee, Rejetee, Validee.
+
+8.6 Gestion des seances
+
+L'administrateur peut :
+- consulter les seances declarees ;
+- filtrer par statut et repetiteur ;
+- intervenir en cas de litige ;
+- consulter les rapports mensuels ;
+- distinguer les seances declarees, validees, refusees ou expirees.
+
+8.7 Gestion des paiements
+
+L'administrateur peut :
+- consulter les souscriptions ;
+- consulter les paiements ;
+- suivre les revenus mensuels ;
+- rechercher et filtrer les transactions ;
+- generer ou consulter les factures ;
+- exporter les donnees financieres.
+
+8.8 Gestion du contenu
+
+L'administrateur peut gerer :
+- les FAQ ;
+- les temoignages ;
+- les CGU ;
+- les mentions legales ;
+- la politique de confidentialite ;
+- les matieres ;
+- les niveaux scolaires.
+
+Le frontend actuel contient deja les onglets FAQ, temoignages, pages legales, CGU et matieres/niveaux. La persistance et la publication reelle restent a connecter au backend.
+
+8.9 Gestion du chatbot
+
+Le chatbot doit permettre :
+- de repondre aux questions frequentes ;
+- d'orienter le visiteur selon son profil ;
+- de rediriger vers les pages utiles ;
+- de recueillir un message non resolu avec email ;
+- de permettre a l'administrateur de consulter les demandes non resolues ;
+- de suivre le nombre de questions et le taux de resolution.
+
+Cette fonctionnalite est prevue dans le CDC mais n'est pas encore implementee dans le frontend actuel.
+
+
+9. REGLES METIER CIBLES
+
+9.1 Creation d'un compte repetiteur
+
+1. Le repetiteur remplit le formulaire d'inscription.
+2. Il complete ses informations personnelles, qualifications, matieres, niveaux et localisation.
+3. Il transmet les pieces justificatives demandees.
+4. L'administrateur verifie et approuve le compte.
+5. Le repetiteur recoit une confirmation d'activation.
+6. Il peut publier une ou plusieurs offres.
+
+9.2 Creation d'une demande parent
+
+1. Le parent consulte les offres.
+2. Il selectionne une offre adaptee.
+3. Il precise l'enfant concerne, la frequence et les disponibilites.
+4. La demande est transmise au repetiteur.
+5. Le repetiteur accepte ou refuse la demande.
+6. Le parent recoit une notification.
+7. En cas d'acceptation, une souscription peut etre creee.
+
+9.3 Souscription et facturation
+
+Chaque repetiteur fixe son tarif horaire et son volume d'heures mensuel. Le montant d'une souscription est calcule a partir de ces parametres.
+
+Regles cibles :
+- paiement mensuel et renouvelable ;
+- calcul automatique selon le tarif et le nombre d'heures ;
+- remise possible en cas de plusieurs matieres ;
+- paiement via Mobile Money ou autre moyen accepte ;
+- confirmation du paiement par webhook ;
+- generation d'une facture PDF ;
+- envoi de la facture par email.
+
+9.4 Suivi d'une seance
+
+1. Le repetiteur effectue la seance.
+2. Il declare la date, les horaires et le contenu aborde.
+3. Le parent recoit une notification.
+4. Le parent confirme ou refuse la seance.
+5. La seance est validee ou signalee.
+6. En cas d'absence de reponse, une relance puis une expiration automatique sont appliquees selon les delais definis par le backend.
+7. L'administrateur peut intervenir en cas de litige.
+
+
+10. MODELE DE DONNEES CIBLE
+
+Les principales tables prevues sont :
+- roles ;
+- users ;
+- cities ;
+- districts ;
+- repetiteur_profiles ;
+- subjects ;
+- school_levels ;
+- offers ;
+- offer_subjects ;
+- offer_levels ;
+- parent_requests ;
+- missions ;
+- subscriptions ;
+- payments ;
+- invoices ;
+- sessions ;
+- attendance_validations ;
+- reviews ;
+- notifications ;
+- messages ;
+- faqs ;
+- testimonials ;
+- legal_pages ;
+- chatbot_questions ;
+- media_files.
+
+Le backend Laravel sera la source unique de verite. Le web et l'application mobile consommeront la meme API REST versionnee, prevue sous /api/v1.
+
+
+11. ARCHITECTURE TECHNIQUE CIBLE
+
+11.1 Frontend web
+
+- Next.js ;
+- React ;
+- TypeScript ;
+- Tailwind CSS ;
+- composants UI reutilisables ;
+- navigation responsive ;
+- controle d'acces par role ;
+- consommation de l'API Laravel.
+
+11.2 Application mobile
+
+- Expo ;
+- React Native ;
+- Expo Router ;
+- TypeScript ;
+- TanStack Query ;
+- React Hook Form ;
+- Zod ;
+- Expo Secure Store ;
+- Expo Notifications ;
+- EAS Build et EAS Submit.
+
+11.3 Backend
+
+- Laravel ;
+- API REST /api/v1 ;
+- Laravel Sanctum ;
+- roles parent, repetiteur et admin ;
+- policies et autorisations ;
+- webhooks de paiement ;
+- Laravel Reverb et Echo pour le temps reel ;
+- notifications email et push.
+
+11.4 Securite
+
+- mots de passe hashes ;
+- tokens securises ;
+- verification email et telephone ;
+- expiration des sessions ;
+- autorisations par role ;
+- validation serveur de toutes les donnees ;
+- protection contre les acces directs aux espaces prives ;
+- journalisation des actions sensibles ;
+- gestion des comptes suspendus et supprimes.
+
+
+12. ETAT D'AVANCEMENT DU PROJET
+
+12.1 Realise dans le frontend actuel
+
+- structure Next.js et TypeScript ;
+- page d'accueil ;
+- catalogue des offres ;
+- pages A propos, FAQ et Contact ;
+- pages de connexion et d'inscription ;
+- navigation desktop et mobile ;
+- espace parent et ses principaux ecrans ;
+- espace repetiteur et ses principaux ecrans ;
+- back-office administrateur ;
+- tableaux, filtres, recherches et paginations ;
+- composants de formulaire et menus ;
+- affichage de statistiques et graphiques ;
+- animations d'interface ;
+- gestion visuelle des contenus administrables.
+
+12.2 A connecter ou a developper
+
+- API Laravel ;
+- base de donnees ;
+- inscription et authentification reelles ;
+- middleware et autorisations par role ;
+- persistance des demandes et offres ;
+- validation des repetiteurs ;
+- notifications email, push et temps reel ;
+- paiement FedaPay ou autre prestataire ;
+- factures PDF ;
+- chatbot ;
+- stockage des photos et pieces jointes ;
+- evaluations persistantes ;
+- preparation et gestion des epreuves de test par l'administrateur ;
+- passage des tests de niveau par les repetiteurs ;
+- calcul et validation de la correspondance entre niveau d'etudes et diplome ;
+- page detail d'une offre ;
+- profil public d'un repetiteur ;
+- section de retrait de fonds pour les repetiteurs ;
+- export financier ;
+- recuperation de mot de passe ;
+- tests automatises et tests de parcours.
+
+12.3 Points a harmoniser avant mise en production
+
+- remplacer les donnees de demonstration par les donnees de l'API ;
+- harmoniser les montants en FCFA ;
+- harmoniser les localisations ;
+- verifier les liens de navigation encore non implementes ;
+- corriger la route de deconnexion pour utiliser la route de connexion effective ;
+- ajouter les pages de recuperation de mot de passe ;
+- appliquer une protection stricte des routes privees ;
+- definir les vrais delais de validation des seances ;
+- definir les regles finales de souscription et de remise ;
+- finaliser les contenus legaux ;
+- ajouter la gestion des erreurs reseau et des etats de chargement.
+
+
+13. CRITERES D'ACCEPTATION DU MVP
+
+Le MVP pourra etre considere comme fonctionnel lorsque :
+
+- un parent peut creer un compte et se connecter ;
+- un repetiteur peut creer un compte et soumettre ses qualifications ;
+- un administrateur peut valider un repetiteur ;
+- un repetiteur valide peut publier une offre ;
+- un parent peut rechercher et filtrer les offres ;
+- un parent peut envoyer une demande ;
+- un repetiteur peut accepter ou refuser une demande ;
+- une souscription peut etre creee et payee ;
+- une facture est generee apres paiement ;
+- un repetiteur peut declarer une seance ;
+- un parent peut valider ou refuser la seance ;
+- un administrateur peut creer et publier une epreuve ;
+- un repetiteur peut passer une epreuve apres avoir renseigne ses formations et experiences ;
+- le resultat du test et la correspondance du diplome sont historises ;
+- un repetiteur peut consulter son solde et demander un retrait ;
+- un parent peut consulter la page detail d'une offre ;
+- un visiteur peut consulter le profil public d'un repetiteur ;
+- les notifications sont envoyees aux acteurs concernes ;
+- l'administrateur peut suivre les utilisateurs, offres, demandes, seances et paiements ;
+- les droits d'acces sont respectes pour chaque role ;
+- les parcours principaux fonctionnent sur desktop et mobile ;
+- les donnees sont persistantes et protegees.
+
+
+15. PAGES ET FONCTIONNALITES COMPLEMENTAIRES A AJOUTER
+
+Les elements suivants font partie du perimetre fonctionnel du projet. Ils doivent etre traites comme des pages distinctes et non comme de simples actions dans une page existante.
+
+15.1 Gestion des epreuves de test - Administrateur
+
+Route cible : /admin/evaluations
+
+Cette page permet a l'administrateur de preparer les epreuves que les repetiteurs devront passer afin d'evaluer leur niveau d'etudes et la correspondance de leurs diplomes.
+
+Fonctionnalites :
+- creer une epreuve ;
+- modifier une epreuve ;
+- activer ou desactiver une epreuve ;
+- supprimer ou archiver une epreuve ;
+- definir le titre, la matiere, le niveau cible et la description ;
+- definir la duree et le score minimum de reussite ;
+- ajouter, modifier et supprimer les questions ;
+- definir le type de question : choix unique, choix multiple ou reponse libre ;
+- definir les bonnes reponses et le bareme ;
+- ajouter une consigne ou un document associe ;
+- consulter le nombre de repetiteurs ayant passe l'epreuve ;
+- consulter les resultats et les taux de reussite ;
+- filtrer par matiere, niveau, statut et date ;
+- publier une epreuve pour la rendre disponible aux repetiteurs.
+
+L'administrateur doit egalement pouvoir consulter le dossier de formation du repetiteur et rapprocher le resultat du test des diplomes et experiences declares.
+
+15.2 Passage des tests - Repetiteur
+
+Route cible : /repetiteurs/evaluations
+
+Cette page devient accessible apres que le repetiteur a renseigne ses experiences, formations et competences.
+
+Fonctionnalites :
+- afficher les epreuves auxquelles le repetiteur est eligible ;
+- afficher la matiere, le niveau, la duree et la date limite ;
+- afficher les consignes avant le demarrage ;
+- demarrer une epreuve ;
+- repondre aux questions ;
+- enregistrer la progression ;
+- reprendre une epreuve si le reglement l'autorise ;
+- soumettre definitivement les reponses ;
+- afficher le score et le statut apres correction ;
+- afficher les epreuves reussies, echouees ou en attente de correction ;
+- afficher les recommandations de l'administrateur ;
+- conserver l'historique des tentatives.
+
+Le repetiteur ne doit pas pouvoir modifier ses reponses apres la soumission definitive. Le nombre de tentatives, la duree et les conditions de nouvelle tentative sont definis par l'administrateur.
+
+15.3 Evaluation du niveau et correspondance des diplomes
+
+Cette fonctionnalite relie :
+- les informations de formation declarees par le repetiteur ;
+- les justificatifs transmis ;
+- les experiences professionnelles ;
+- les resultats des epreuves ;
+- le niveau d'etudes reconnu ;
+- le statut de validation par l'administrateur.
+
+Statuts cibles :
+- Dossier incomplet ;
+- En attente de verification ;
+- Test a passer ;
+- Test en cours ;
+- Test reussi ;
+- Test echoue ;
+- Diplome a verifier ;
+- Diplome valide ;
+- Profil valide ;
+- Verification refusee.
+
+Le resultat de cette verification peut alimenter le badge Verifie et la visibilite du profil public, sans remplacer la decision finale de l'administrateur.
+
+15.4 Retrait de fonds - Repetiteur
+
+Route cible : /repetiteurs/retraits
+
+Cette page permet au repetiteur de consulter ses revenus disponibles et de demander le transfert de ses gains.
+
+Fonctionnalites :
+- afficher le solde disponible ;
+- afficher les revenus en attente de validation ;
+- afficher les revenus deja retires ;
+- enregistrer un moyen de retrait ;
+- demander un retrait ;
+- saisir le montant du retrait ;
+- afficher les frais eventuels ;
+- afficher le montant net ;
+- consulter le statut de chaque demande ;
+- consulter l'historique des retraits ;
+- recevoir une confirmation et une notification de changement de statut.
+
+Statuts d'une demande de retrait :
+- Brouillon ;
+- En attente ;
+- En verification ;
+- Approuvee ;
+- Payee ;
+- Rejetee ;
+- Annulee.
+
+Regles a definir cote backend :
+- montant minimum de retrait ;
+- periodicite autorisee ;
+- moyen de paiement disponible ;
+- frais de retrait ;
+- delai de traitement ;
+- verification du compte beneficiaire ;
+- blocage des revenus lies a une seance non validee ou a un litige.
+
+15.5 Page detail d'une offre
+
+Route cible : /offers/[id]
+
+Chaque offre doit disposer de sa propre page detail, accessible depuis la page d'accueil, la liste des offres et le profil public du repetiteur.
+
+La page affiche :
+- titre de l'offre ;
+- photo et nom du repetiteur ;
+- badge de verification ;
+- matieres enseignees ;
+- niveaux pris en charge ;
+- description complete ;
+- tarifs horaires et mensuels ;
+- volume d'heures disponible ;
+- disponibilites ;
+- localisation et rayon d'intervention ;
+- formations, experiences et competences pertinentes ;
+- evaluations et commentaires ;
+- conditions de la prestation ;
+- bouton Faire une demande ;
+- bouton Voir le profil du repetiteur ;
+- offres similaires.
+
+Le bouton Faire une demande redirige un visiteur non connecte vers la connexion, puis ouvre le formulaire de demande pour un parent connecte.
+
+15.6 Profil public du repetiteur
+
+Route cible : /repetiteurs/[id]
+
+Le profil public est different de la page privee Mon profil. Il est consultable par les visiteurs et les parents depuis une offre.
+
+Le profil public affiche :
+- photo et identite publique ;
+- biographie ;
+- badge de verification ;
+- niveau d'etudes valide ;
+- correspondance des diplomes ;
+- matieres et niveaux ;
+- formations validees ;
+- experiences ;
+- competences ;
+- localisation ;
+- disponibilites generales ;
+- note moyenne et commentaires ;
+- nombre de seances ou de missions realisees ;
+- liste des offres actives ;
+- bouton Contacter ou Faire une demande.
+
+Les informations sensibles, notamment l'adresse complete, le telephone prive, les documents justificatifs et les donnees financieres, ne doivent jamais etre exposees sur ce profil.
+
+15.7 Mise a jour de la navigation
+
+Les nouvelles pages doivent etre ajoutees aux menus correspondants :
+- Administrateur : Evaluation des repetiteurs ;
+- Repetiteur : Evaluations et Retraits ;
+- Offre publique : acces au detail de chaque offre ;
+- Profil public : acces depuis les cartes et pages detail des offres.
+
+Ces pages doivent etre accessibles sur desktop et mobile, avec des etats de chargement, d'erreur, de formulaire vide et de succes.
+
+
+16. CONCLUSION
+
+AlloMonProf est une plateforme de soutien scolaire dont le frontend web est deja structure autour des trois parcours principaux : parent, repetiteur et administrateur.
+
+Le travail restant consiste principalement a passer de la maquette fonctionnelle actuelle a une application connectee et exploitable : API Laravel, authentification, base de donnees, paiements, notifications, persistance et securite.
+
+Le present document sert de reference fonctionnelle actualisee pour poursuivre le developpement et aligner le frontend web, l'application mobile et le backend.

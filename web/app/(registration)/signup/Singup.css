@@ -1,0 +1,267 @@
+
+/* ====================== */
+/* PAGES register / REGISTER */
+/* ====================== */
+
+.register,
+.register-page {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+/* ====================== */
+/* CARTE                  */
+/* ====================== */
+
+.register-card {
+  background: #f7fbf9;
+  border-radius: 10px;
+  padding: 34px;
+  width: 100%;
+  max-width: 560px;
+  box-shadow: 0 4px 8px hsla(0, 0%, 0%, 0.05);
+  border: 1px solid #dcebe3;
+  margin: 2rem auto;
+  box-sizing: border-box;
+}
+
+/* ====================== */
+/* ANIMATION              */
+/* ====================== */
+
+@keyframes popIn {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* ====================== */
+/* BOUTON FERMER          */
+/* ====================== */
+
+.modal-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: none;
+  border: none;
+  font-size: 22px;
+  cursor: pointer;
+  color: #5b6b73;
+}
+
+/* ====================== */
+/* TITRE                  */
+/* ====================== */
+
+.register-title {
+  font-size: 18px;
+  font-weight: 500;
+  margin-bottom: 16px;
+  text-align: center;
+  color: #1b2a33;
+}
+
+/* ====================== */
+/* FORMULAIRE             */
+/* ====================== */
+
+.register-form {
+  display: grid;
+
+  /* 2 champs par ligne */
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+
+  /* espace horizontal entre les deux champs */
+  column-gap: 12px;
+
+  /* espace vertical */
+  row-gap: 0;
+}
+
+.register-form label {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 10px;
+  font-weight: 600;
+  color: #5b6b73;
+  font-size: 12px;
+}
+
+/* ====================== */
+/* INPUTS / SELECT        */
+/* ====================== */
+
+.register-form input,
+.register-form select {
+  margin-top: 8px;
+  padding: 7px;
+  border: 1.6px solid #cfe3d8;
+  border-radius: 8px;
+  outline: none;
+  background: #fff;
+  color: #1b2a33;
+  font-size: 13px;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
+}
+
+.register-form input::placeholder {
+  color: #7f968b;
+}
+
+.register-form input:focus,
+.register-form select:focus {
+  border-color: oklch(0.55 0.13 160);
+  box-shadow: 0 0 0 3px oklch(0.55 0.13 160 / 0.15);
+}
+
+/* ====================== */
+/* CHAMP INVALIDE         */
+/* ====================== */
+
+.register-form input[aria-invalid="true"],
+.register-form select[aria-invalid="true"] {
+  border-color: #c8372b;
+}
+
+/* ====================== */
+/* MESSAGE D'ERREUR       */
+/* ====================== */
+
+.register-form .error {
+  margin-top: 4px;
+  color: #c8372b;
+  font-size: 11px;
+  font-weight: 500;
+}
+
+/* ====================== */
+/* BOUTON INSCRIPTION     */
+/* ====================== */
+
+.register-submit {
+  /* Le bouton prend les 2 colonnes */
+  grid-column: 1 / -1;
+
+  background: oklch(0.55 0.13 160);
+  color: #fff;
+  font-weight: 600;
+  padding: 8px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  width: 100%;
+  margin-top: 7px;
+  transition:
+    background 0.2s,
+    opacity 0.2s;
+}
+
+.register-submit:hover:not(:disabled) {
+  background: oklch(0.48 0.12 160);
+}
+
+.register-submit:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+
+.register-bottom {
+  margin-top: 16px;
+  text-align: center;
+  font-size: 12px;
+  color: #5b6b73;
+}
+
+.register-bottom .link {
+  background: none;
+  border: none;
+  color: oklch(0.55 0.13 160);
+  font-size: 12px;
+  cursor: pointer;
+}
+
+/* ====================== */
+/* 📱 TABLETTE / MOBILE   */
+/* ====================== */
+
+@media screen and (max-width: 600px) {
+  .register,
+  .register-page {
+    padding: 15px;
+  }
+
+  .register-card {
+    max-width: 100%;
+    padding: 24px;
+    margin: 1rem auto;
+  }
+
+  /* 1 champ par ligne sur mobile */
+  .register-form {
+    grid-template-columns: 1fr;
+    column-gap: 0;
+  }
+
+  /* Le bouton n'a plus besoin de prendre 2 colonnes */
+  .register-submit {
+    grid-column: auto;
+  }
+
+  .btn-primary,
+  .btn-outline {
+    padding: 10px 18px;
+    font-size: 12px;
+  }
+
+  .social-register {
+    flex-direction: column;
+  }
+
+}
+
+/* ====================== */
+/* 📱 TRÈS PETIT ÉCRAN    */
+/* ====================== */
+
+@media screen and (max-width: 380px) {
+  .register,
+  .register-page {
+    padding: 10px;
+  }
+
+  .register-card {
+    padding: 18px;
+  }
+
+  .register-title {
+    font-size: 17px;
+  }
+
+  .register-form input,
+  .register-form select {
+    font-size: 12px;
+    padding: 7px;
+  }
+}
+
+
+.register-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
